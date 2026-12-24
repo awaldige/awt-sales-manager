@@ -42,7 +42,23 @@ if (!$res) {
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap');
         body { font-family: 'Plus Jakarta Sans', sans-serif; }
-    </style>
+    
+        /* Melhorias de navegação em telas sensíveis ao toque */
+        .overflow-x-auto {
+            max-width: 100%;
+            -webkit-overflow-scrolling: touch;
+            overscroll-behavior-x: contain;
+            scrollbar-width: thin;
+        }
+        .overflow-x-auto::-webkit-scrollbar { height: 6px; }
+        .overflow-x-auto::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 999px;
+        }
+        @media (max-width: 640px) {
+            body { overflow-x: hidden; }
+        }
+\n</style>
 </head>
 <body class="bg-slate-50 p-4 sm:p-6 lg:p-8">
 
