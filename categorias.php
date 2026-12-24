@@ -47,7 +47,23 @@ $categorias = $conn->query("SELECT * FROM categoria ORDER BY idCategoria DESC");
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         body { font-family: 'Inter', sans-serif; }
-    </style>
+    
+        /* Melhorias de navegação em telas sensíveis ao toque */
+        .overflow-x-auto {
+            max-width: 100%;
+            -webkit-overflow-scrolling: touch;
+            overscroll-behavior-x: contain;
+            scrollbar-width: thin;
+        }
+        .overflow-x-auto::-webkit-scrollbar { height: 6px; }
+        .overflow-x-auto::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 999px;
+        }
+        @media (max-width: 640px) {
+            body { overflow-x: hidden; }
+        }
+\n</style>
 </head>
 
 <body class="min-h-screen bg-slate-50 text-slate-800">
