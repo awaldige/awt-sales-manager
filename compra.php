@@ -59,7 +59,8 @@ $res = $conn->query($sql);
         @media (max-width: 640px) {
             body { overflow-x: hidden; }
         }
-\n</style>
+
+</style>
 </head>
 <body class="p-4 sm:p-6 lg:p-8">
 
