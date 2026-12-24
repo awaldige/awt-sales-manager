@@ -56,7 +56,8 @@ $res = $conn->query("SELECT * FROM formapagamento ORDER BY idFormaPagamento DESC
         @media (max-width: 640px) {
             body { overflow-x: hidden; }
         }
-\n</style>
+
+</style>
 </head>
 <body class="min-h-screen bg-slate-100 text-slate-800">
 <div class="flex min-h-screen">
