@@ -85,7 +85,23 @@ $res_financeiro = $conn->query("
             padding: 1rem;
         }
     }
-</style>
+
+        /* Melhorias de navegação em telas sensíveis ao toque */
+        .overflow-x-auto {
+            max-width: 100%;
+            -webkit-overflow-scrolling: touch;
+            overscroll-behavior-x: contain;
+            scrollbar-width: thin;
+        }
+        .overflow-x-auto::-webkit-scrollbar { height: 6px; }
+        .overflow-x-auto::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 999px;
+        }
+        @media (max-width: 640px) {
+            body { overflow-x: hidden; }
+        }
+\n</style>
 </head>
 <body class="bg-slate-50 flex min-h-screen">
 
@@ -247,10 +263,10 @@ $res_financeiro = $conn->query("
             </div>
         </header>
 
-        <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-8 gap-4 mb-10">
-            <a href="pedidos.php" class="bg-white p-4 md:p-5 rounded-2xl border border-slate-100 card-soft border-l-amber-400 text-center block">
+        <div class="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-4 lg:grid-cols-8 mb-10">
+            <a href="pedidos.php" class="bg-white p-3 sm:p-4 md:p-5 rounded-2xl border border-slate-100 card-soft border-l-amber-400 text-center block">
                 <h3 class="text-slate-500 font-bold text-[9px] md:text-[10px] uppercase tracking-wide mb-2">Vendas</h3>
-                <p class="text-2xl font-extrabold text-slate-800"><?= $count_vendas ?></p>
+                <p class="text-xl sm:text-2xl font-extrabold text-slate-800"><?= $count_vendas ?></p>
             </a>
             <div class="bg-white p-4 md:p-5 rounded-2xl border border-slate-100 card-soft border-l-indigo-400 text-center">
                 <h3 class="text-slate-500 font-bold text-[9px] md:text-[10px] uppercase tracking-wide mb-2">Compras</h3>
