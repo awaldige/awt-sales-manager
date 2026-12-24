@@ -101,7 +101,8 @@ $res_financeiro = $conn->query("
         @media (max-width: 640px) {
             body { overflow-x: hidden; }
         }
-\n</style>
+
+</style>
 </head>
 <body class="bg-slate-50 flex min-h-screen">
 
