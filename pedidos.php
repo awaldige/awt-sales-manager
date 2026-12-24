@@ -58,7 +58,8 @@ if (!$res) {
         @media (max-width: 640px) {
             body { overflow-x: hidden; }
         }
-\n</style>
+
+</style>
 </head>
 <body class="bg-slate-50 p-4 sm:p-6 lg:p-8">
 
