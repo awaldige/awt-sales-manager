@@ -46,7 +46,8 @@ $lista = $conn->query($sql);
         @media (max-width: 640px) {
             body { overflow-x: hidden; }
         }
-\n</style>
+
+</style>
 </head>
 <body class="bg-slate-50 p-4 sm:p-6 lg:p-8">
     <div class="max-w-7xl mx-auto">
