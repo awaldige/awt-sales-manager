@@ -40,7 +40,24 @@ $res = $conn->query("SELECT * FROM formapagamento ORDER BY idFormaPagamento DESC
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>body { font-family: 'Inter', sans-serif; }</style>
+    <style>body { font-family: 'Inter', sans-serif; }
+        /* Melhorias de navegação em telas sensíveis ao toque */
+        .overflow-x-auto {
+            max-width: 100%;
+            -webkit-overflow-scrolling: touch;
+            overscroll-behavior-x: contain;
+            scrollbar-width: thin;
+        }
+        .overflow-x-auto::-webkit-scrollbar { height: 6px; }
+        .overflow-x-auto::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 999px;
+        }
+        @media (max-width: 640px) {
+            body { overflow-x: hidden; }
+        }
+
+</style>
 </head>
 <body class="min-h-screen bg-slate-100 text-slate-800">
 <div class="flex min-h-screen">

@@ -36,13 +36,31 @@ $res = $conn->query($sql);
 <head>
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Gestão de Compras | ERP PRO</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
     <style>
         body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #f8fafc; }
-    </style>
+    
+        /* Melhorias de navegação em telas sensíveis ao toque */
+        .overflow-x-auto {
+            max-width: 100%;
+            -webkit-overflow-scrolling: touch;
+            overscroll-behavior-x: contain;
+            scrollbar-width: thin;
+        }
+        .overflow-x-auto::-webkit-scrollbar { height: 6px; }
+        .overflow-x-auto::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 999px;
+        }
+        @media (max-width: 640px) {
+            body { overflow-x: hidden; }
+        }
+
+</style>
 </head>
 <body class="p-4 sm:p-6 lg:p-8">
 
@@ -113,11 +131,11 @@ if (($_GET['exclusao'] ?? '') === 'sucesso') {
                 <h1 class="text-2xl sm:text-3xl font-black text-slate-800 tracking-tight uppercase">Gestão de Compras</h1>
                 <p class="text-slate-500 text-sm font-medium tracking-wide mt-2">Controle de entradas agrupadas por Nota Fiscal</p>
             </div>
-            <div class="flex gap-3">
-                <a href="index.php" class="px-4 py-3 bg-white border border-slate-200 rounded-xl font-bold text-slate-600 hover:bg-slate-50 transition text-xs uppercase shadow-sm">
+            <div class="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
+                <a href="index.php" class="w-full px-4 py-3 bg-white border border-slate-200 rounded-xl font-bold text-slate-600 hover:bg-slate-50 transition text-xs uppercase shadow-sm sm:w-auto">
                     <i class="fas fa-home mr-2"></i>Início
                 </a>
-                <a href="nova_compra.php" class="px-4 py-3 bg-blue-600 text-white rounded-xl font-bold shadow-sm hover:bg-blue-700 transition text-xs uppercase tracking-wide">
+                <a href="nova_compra.php" class="w-full px-4 py-3 bg-blue-600 text-white rounded-xl font-bold shadow-sm hover:bg-blue-700 transition text-xs uppercase tracking-wide sm:w-auto">
                     <i class="fas fa-plus mr-2"></i>Nova Entrada
                 </a>
             </div>
