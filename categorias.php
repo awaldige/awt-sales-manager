@@ -63,7 +63,8 @@ $categorias = $conn->query("SELECT * FROM categoria ORDER BY idCategoria DESC");
         @media (max-width: 640px) {
             body { overflow-x: hidden; }
         }
-\n</style>
+
+</style>
 </head>
 
 <body class="min-h-screen bg-slate-50 text-slate-800">
