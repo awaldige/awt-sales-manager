@@ -59,6 +59,30 @@ if (!$res) {
             body { overflow-x: hidden; }
         }
 
+
+/* Layout em cartões para celulares: mantém a tabela original no desktop. */
+@media (max-width: 640px) {
+    body { padding: 12px !important; }
+    .max-w-7xl { width: 100%; max-width: 100%; }
+    .overflow-x-auto { overflow: visible !important; }
+    table { display: block; width: 100% !important; min-width: 0 !important; border-collapse: separate !important; }
+    thead { display: none !important; }
+    tbody { display: grid; gap: 12px; }
+    tbody tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding: 12px; border: 1px solid #e2e8f0; border-radius: 18px; background: #fff; box-shadow: 0 4px 14px rgba(15,23,42,.045); }
+    tbody td { display: block; min-width: 0; padding: 8px !important; border: 0 !important; text-align: left !important; background: transparent !important; border-radius: 0 !important; overflow-wrap: anywhere; }
+    tbody td::before { display: block; margin-bottom: 5px; color: #94a3b8; font-size: 9px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+    tbody td:nth-child(1)::before { content: "Código do pedido"; }
+    tbody td:nth-child(2)::before { content: "Cliente e produtos"; }
+    tbody td:nth-child(3)::before { content: "Quantidade"; }
+    tbody td:nth-child(4)::before { content: "Total"; }
+    tbody td:nth-child(5)::before { content: "Ações"; }
+    tbody td:nth-child(1), tbody td:nth-child(2), tbody td:nth-child(5), tbody td[colspan] { grid-column: 1 / -1; }
+    tbody td:nth-child(2) > div { gap: 8px; }
+    tbody td:nth-child(2) .flex.items-center { flex-wrap: wrap; gap: 6px; }
+    tbody td:nth-child(4) { font-size: 1rem !important; font-weight: 900; color: #0f172a; }
+    tbody td:nth-child(5) > div { justify-content: flex-start !important; flex-wrap: wrap; gap: 8px; }
+    tbody td:nth-child(5) a, tbody td:nth-child(5) button { min-width: 42px; min-height: 42px; }
+}
 </style>
 </head>
 <body class="bg-slate-50 p-4 sm:p-6 lg:p-8">
