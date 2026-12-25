@@ -47,6 +47,31 @@ $lista = $conn->query($sql);
             body { overflow-x: hidden; }
         }
 
+
+/* Visão compacta em cartões no celular, sem alterar a tabela desktop. */
+@media (max-width: 640px) {
+    body { padding: 12px !important; }
+    .max-w-7xl { width: 100%; max-width: 100%; }
+    .overflow-x-auto { overflow: visible !important; }
+    table { display: block; width: 100% !important; min-width: 0 !important; border-collapse: separate !important; border-spacing: 0 !important; }
+    thead { display: none !important; }
+    tbody { display: grid; gap: 12px; }
+    tbody tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding: 12px; border: 1px solid #e2e8f0; border-radius: 18px; background: #fff; box-shadow: 0 4px 14px rgba(15,23,42,.045); }
+    tbody td { display: block; min-width: 0; padding: 8px !important; border: 0 !important; text-align: left !important; background: transparent !important; border-radius: 0 !important; overflow-wrap: anywhere; }
+    tbody td::before { display: block; margin-bottom: 5px; color: #94a3b8; font-size: 9px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+    tbody td:nth-child(1)::before { content: "Produto"; }
+    tbody td:nth-child(2)::before { content: "Estoque"; }
+    tbody td:nth-child(3)::before { content: "Último custo"; }
+    tbody td:nth-child(4)::before { content: "Custo cadastrado"; }
+    tbody td:nth-child(5)::before { content: "Preço de venda"; }
+    tbody td:nth-child(6)::before { content: "Margem"; }
+    tbody td:nth-child(7)::before { content: "Ações"; }
+    tbody td:nth-child(1), tbody td:nth-child(7), tbody td[colspan] { grid-column: 1 / -1; }
+    tbody td:nth-child(1) > div { font-size: 1rem !important; }
+    tbody td:nth-child(2) span, tbody td:nth-child(5) { font-size: 1.05rem !important; font-weight: 900; }
+    tbody td:nth-child(7) > div { justify-content: flex-start !important; gap: 8px; }
+    tbody td:nth-child(7) a { min-width: 42px; min-height: 42px; }
+}
 </style>
 </head>
 <body class="bg-slate-50 p-4 sm:p-6 lg:p-8">
