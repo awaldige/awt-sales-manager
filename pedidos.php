@@ -13,7 +13,7 @@ $sql = "SELECT
             GROUP_CONCAT(p.Descricao ORDER BY p.idPedido SEPARATOR ' + ') AS produto_nome,
             SUM(p.quantidade) AS quantidade,
             SUM(p.ValorTotal) AS total,
-            DATE_FORMAT(MAX(p.dataPedido), '%d/%m/%y %H:%i') AS data_formatada,
+            DATE_FORMAT(MAX(p.dataPedido), '%d/%m/%y %H:%i') AS data_formatada,https://avatars.githubusercontent.com/u/106982416?v=4&size=64
             CONCAT(MAX(c.Pnome), ' ', IFNULL(MAX(c.Sobrenome), '')) AS cliente_nome,
             MAX(p.StatusPedido) AS StatusPedido
         FROM pedido p
